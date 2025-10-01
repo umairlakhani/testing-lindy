@@ -1,102 +1,221 @@
-import Image from "next/image";
+import Header from "@/components/Header";
+import SearchFilters from "@/components/SearchFilters";
+import PropertyCard from "@/components/PropertyCard";
+import { Button } from "@/components/ui/button";
+import { MapPin, Star, Users, Home } from "lucide-react";
 
-export default function Home() {
+// Mock data for demonstration
+const mockProperties = [
+  {
+    id: "1",
+    title: "Cozy Alpine Chalet in Zermatt",
+    location: "Zermatt, Valais",
+    price: 280,
+    currency: "CHF",
+    rating: 4.9,
+    reviewCount: 127,
+    images: ["/api/placeholder/400/400"],
+    type: "Chalet",
+    category: "ENTIRE_PLACE"
+  },
+  {
+    id: "2", 
+    title: "Modern Apartment with Lake View",
+    location: "Lucerne, Central Switzerland",
+    price: 180,
+    currency: "CHF",
+    rating: 4.7,
+    reviewCount: 89,
+    images: ["/api/placeholder/400/400"],
+    type: "Apartment",
+    category: "ENTIRE_PLACE"
+  },
+  {
+    id: "3",
+    title: "Historic Castle Suite",
+    location: "Gruyères, Fribourg",
+    price: 450,
+    currency: "CHF",
+    rating: 4.8,
+    reviewCount: 56,
+    images: ["/api/placeholder/400/400"],
+    type: "Castle",
+    category: "PRIVATE_ROOM"
+  },
+  {
+    id: "4",
+    title: "Lakeside Villa with Private Beach",
+    location: "Montreux, Vaud",
+    price: 380,
+    currency: "CHF",
+    rating: 4.9,
+    reviewCount: 203,
+    images: ["/api/placeholder/400/400"],
+    type: "Villa",
+    category: "ENTIRE_PLACE"
+  },
+  {
+    id: "5",
+    title: "Cozy Studio in Old Town",
+    location: "Bern, Bern",
+    price: 120,
+    currency: "CHF",
+    rating: 4.6,
+    reviewCount: 78,
+    images: ["/api/placeholder/400/400"],
+    type: "Studio",
+    category: "ENTIRE_PLACE"
+  },
+  {
+    id: "6",
+    title: "Mountain Cabin with Panoramic Views",
+    location: "Interlaken, Bern",
+    price: 220,
+    currency: "CHF",
+    rating: 4.8,
+    reviewCount: 145,
+    images: ["/api/placeholder/400/400"],
+    type: "Cabin",
+    category: "ENTIRE_PLACE"
+  }
+];
+
+const categories = [
+  { name: "Chalets", icon: Home, count: 1200 },
+  { name: "Apartments", icon: Home, count: 2800 },
+  { name: "Villas", icon: Home, count: 450 },
+  { name: "Unique stays", icon: Star, count: 320 }
+];
+
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="relative h-96 bg-gradient-to-r from-blue-600 to-purple-700 flex items-center justify-center">
+        <div className="text-center text-white space-y-4">
+          <h1 className="text-5xl font-bold">Find your perfect stay in Switzerland</h1>
+          <p className="text-xl opacity-90">Discover unique accommodations across the Swiss Alps and cities</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Search Filters */}
+      <SearchFilters />
+
+      {/* Categories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Browse by category</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {categories.map((category) => (
+            <div key={category.name} className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer border">
+              <category.icon className="h-8 w-8 text-red-500 mb-3" />
+              <h3 className="font-semibold text-gray-900">{category.name}</h3>
+              <p className="text-sm text-gray-600">{category.count} properties</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Properties */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-gray-900">Featured stays</h2>
+          <Button variant="outline">View all</Button>
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {mockProperties.map((property) => (
+            <PropertyCard key={property.id} {...property} />
+          ))}
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900">Why choose Swiss Rentals?</h2>
+            <p className="text-gray-600 mt-4">Your trusted partner for authentic Swiss experiences</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Home className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">5,000+ Properties</h3>
+              <p className="text-gray-600">From Alpine chalets to city apartments across all 26 cantons</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Star className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">4.8 Average Rating</h3>
+              <p className="text-gray-600">Highly rated by thousands of satisfied guests</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-8 w-8 text-red-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+              <p className="text-gray-600">Multilingual customer support in German, French, Italian & English</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">S</span>
+                </div>
+                <span className="text-xl font-bold">Swiss Rentals</span>
+              </div>
+              <p className="text-gray-400">Your gateway to authentic Swiss experiences</p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Help Center</a></li>
+                <li><a href="#" className="hover:text-white">Safety information</a></li>
+                <li><a href="#" className="hover:text-white">Cancellation options</a></li>
+                <li><a href="#" className="hover:text-white">Contact us</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Hosting</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Host your home</a></li>
+                <li><a href="#" className="hover:text-white">Host resources</a></li>
+                <li><a href="#" className="hover:text-white">Community forum</a></li>
+                <li><a href="#" className="hover:text-white">Hosting responsibly</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Swiss Rentals</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">About</a></li>
+                <li><a href="#" className="hover:text-white">Careers</a></li>
+                <li><a href="#" className="hover:text-white">Press</a></li>
+                <li><a href="#" className="hover:text-white">Investors</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 Swiss Rentals. All rights reserved.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

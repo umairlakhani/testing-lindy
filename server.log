@@ -1,0 +1,35 @@
+$ next dev --turbopack
+   ▲ Next.js 15.5.3 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://169.254.0.21:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 1870ms
+   Reload env: .env
+   Reload env: .env
+   Reload env: .env
+ ○ Compiling / ...
+ ✓ Compiled / in 6.4s
+ GET / 200 in 7471ms
+ ✓ Compiled /_not-found/page in 401ms
+ GET /api/placeholder/400/400 404 in 564ms
+ ⨯ The requested resource isn't a valid image for /api/placeholder/400/400 received null
+ ⚠ Cross origin request detected from swiss-rentals.lindy.site to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ GET / 200 in 294ms
+ GET /api/placeholder/400/400 404 in 199ms
+ ⨯ The requested resource isn't a valid image for /api/placeholder/400/400 received null
+ ✓ Compiled /favicon.ico in 455ms
+ GET /favicon.ico?favicon.bf3c9292.ico 200 in 793ms
+ ○ Compiling /host ...
+ ✓ Compiled /host in 719ms
+ GET /host 200 in 796ms
+ GET /host 200 in 111ms
+ GET / 200 in 133ms
+ GET /api/placeholder/400/400 404 in 151ms
+ ⨯ The requested resource isn't a valid image for /api/placeholder/400/400 received null

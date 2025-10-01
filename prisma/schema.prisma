@@ -1,0 +1,173 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String?
+  image         String?
+  phone         String?
+  bio           String?
+  isHost        Boolean   @default(false)
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  properties    Property[]
+  bookings      Booking[]
+  reviews       Review[]
+  messages      Message[]
+  
+  @@map("users")
+}
+
+model Property {
+  id            String    @id @default(cuid())
+  title         String
+  description   String
+  type          PropertyType
+  category      PropertyCategory
+  price         Float
+  currency      String    @default("CHF")
+  location      String
+  address       String
+  city          String
+  canton        String
+  postalCode    String
+  country       String    @default("Switzerland")
+  latitude      Float?
+  longitude     Float?
+  
+  // Property details
+  bedrooms      Int
+  bathrooms     Int
+  maxGuests     Int
+  area          Float?
+  
+  // Amenities
+  amenities     String[]
+  
+  // Images
+  images        String[]
+  
+  // Availability
+  isActive      Boolean   @default(true)
+  
+  // Host
+  hostId        String
+  host          User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  
+  // Relations
+  bookings      Booking[]
+  reviews       Review[]
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@map("properties")
+}
+
+model Booking {
+  id            String    @id @default(cuid())
+  checkIn       DateTime
+  checkOut      DateTime
+  guests        Int
+  totalPrice    Float
+  currency      String    @default("CHF")
+  status        BookingStatus @default(PENDING)
+  
+  // Guest
+  guestId       String
+  guest         User      @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  
+  // Property
+  propertyId    String
+  property      Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  // Relations
+  messages      Message[]
+  review        Review?
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@map("bookings")
+}
+
+model Review {
+  id            String    @id @default(cuid())
+  rating        Int       // 1-5 stars
+  comment       String?
+  
+  // Reviewer
+  reviewerId    String
+  reviewer      User      @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  
+  // Property
+  propertyId    String
+  property      Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  // Booking
+  bookingId     String    @unique
+  booking       Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  @@map("reviews")
+}
+
+model Message {
+  id            String    @id @default(cuid())
+  content       String
+  
+  // Sender
+  senderId      String
+  sender        User      @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  
+  // Booking context
+  bookingId     String
+  booking       Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  createdAt     DateTime  @default(now())
+  
+  @@map("messages")
+}
+
+enum PropertyType {
+  APARTMENT
+  HOUSE
+  CHALET
+  STUDIO
+  VILLA
+  CABIN
+  BOAT
+  RV
+  TREEHOUSE
+  CASTLE
+  OTHER
+}
+
+enum PropertyCategory {
+  ENTIRE_PLACE
+  PRIVATE_ROOM
+  SHARED_ROOM
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
